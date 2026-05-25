@@ -1,0 +1,64 @@
+[server]
+id = "mcp_forms"
+display_name = "Forms"
+version = "1.0.0"
+domain = "platform-core"
+risk_level = "low"
+writes_allowed = "gated"
+transports = ["stdio"]
+credentials = []
+
+[[tools]]
+name = "list_forms"
+description = "List all forms"
+risk_class = "read_only"
+
+[[tools]]
+name = "get_form"
+description = "Get form with fields"
+risk_class = "read_only"
+
+[[tools]]
+name = "create_form"
+description = "Create a form with fields"
+risk_class = "internal_write"
+
+[[tools]]
+name = "add_field"
+description = "Add a field to a form"
+risk_class = "internal_write"
+
+[[tools]]
+name = "publish_form"
+description = "Publish form for submissions"
+risk_class = "internal_write"
+
+[[tools]]
+name = "submit_form"
+description = "Submit form with validation"
+risk_class = "internal_write"
+
+[[tools]]
+name = "validate_submission"
+description = "Validate without submitting"
+risk_class = "read_only"
+
+[[tools]]
+name = "list_submissions"
+description = "List form responses"
+risk_class = "read_only"
+
+[[tools]]
+name = "get_submission"
+description = "Get a specific response"
+risk_class = "read_only"
+
+[[tools]]
+name = "get_analytics"
+description = "Response analytics"
+risk_class = "read_only"
+
+[[tools]]
+name = "delete_form"
+description = "Delete form and submissions"
+risk_class = "destructive"

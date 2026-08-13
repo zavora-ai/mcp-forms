@@ -103,7 +103,7 @@ impl FormsServer {
     }
 }
 
-#[tool_router(server_handler)]
+#[tool_router]
 impl FormsServer {
     #[tool(description = "List all forms")]
     async fn list_forms(&self, Parameters(_): Parameters<EmptyInput>) -> String {
@@ -232,4 +232,11 @@ impl FormsServer {
             format!("Form {} not found", input.id)
         }
     }
+}
+
+adk_mcp_sdk::mcp_2026_server! {
+    server: FormsServer,
+    task_tools: [],
+    approval_tools: [],
+    cache_ttl_ms: 60_000,
 }

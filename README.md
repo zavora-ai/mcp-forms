@@ -126,7 +126,7 @@ Input → Required check → Type check → Format validation → Options check 
 ```toml
 server_id = "mcp_forms"
 display_name = "Forms"
-version = "1.0.0"
+version = "1.1.0"
 domain = "platform-core"
 risk_level = "low"
 writes_allowed = "gated"

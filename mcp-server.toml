@@ -1,64 +1,88 @@
-[server]
-id = "mcp_forms"
+server_id = "mcp_forms"
 display_name = "Forms"
 version = "1.0.0"
-domain = "platform-core"
-risk_level = "low"
+domain = "forms"
+sdk_version = "0.2.0"
+risk_level = "medium"
 writes_allowed = "gated"
 transports = ["stdio"]
 credentials = []
+governance_gates = []
+environments = ["development", "staging", "production"]
 
 [[tools]]
 name = "list_forms"
 description = "List all forms"
 risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
 
 [[tools]]
 name = "get_form"
-description = "Get form with fields"
+description = "Get form definition with all fields"
 risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
 
 [[tools]]
 name = "create_form"
-description = "Create a form with fields"
+description = "Create a new form with fields"
 risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
 
 [[tools]]
 name = "add_field"
-description = "Add a field to a form"
+description = "Add a field to an existing form"
 risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
 
 [[tools]]
 name = "publish_form"
-description = "Publish form for submissions"
+description = "Publish a form (makes it available for submissions)"
 risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
 
 [[tools]]
 name = "submit_form"
-description = "Submit form with validation"
+description = "Submit a form response with validation"
 risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
 
 [[tools]]
 name = "validate_submission"
-description = "Validate without submitting"
+description = "Validate form data without submitting"
 risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
 
 [[tools]]
 name = "list_submissions"
-description = "List form responses"
+description = "List submissions for a form"
 risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
 
 [[tools]]
 name = "get_submission"
-description = "Get a specific response"
+description = "Get a specific submission"
 risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
 
 [[tools]]
 name = "get_analytics"
-description = "Response analytics"
+description = "Get response analytics for a form (counts, averages, distributions)"
 risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
 
 [[tools]]
 name = "delete_form"
-description = "Delete form and submissions"
-risk_class = "destructive"
+description = "Delete a form and all its submissions"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
